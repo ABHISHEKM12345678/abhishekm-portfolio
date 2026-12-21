@@ -38,8 +38,11 @@
     .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
     .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;border-radius:9px;text-decoration:none;font-size:13px;font-weight:800;border:1px solid var(--line);transition:.2s}
     .btn.primary{background:linear-gradient(110deg,#22c7d9,#8b7cf6);color:#07111f;border:0}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
-    .profile-photo{width:156px;height:156px;object-fit:cover;object-position:center 22%;border-radius:50%;display:block;margin-bottom:25px;border:3px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(135deg,var(--cyan),var(--violet)) border-box;box-shadow:0 12px 38px #0006}
-     .hero-card{border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(24,37,64,.92),rgba(15,24,43,.88));padding:25px;box-shadow:0 25px 80px #0004}
+    .hero-visual{position:relative;max-width:410px;width:100%;justify-self:end;padding:10px 8px 0}
+    .portrait-frame{position:relative;overflow:hidden;height:460px;border-radius:24px;border:1px solid rgba(166,190,225,.2);background:linear-gradient(145deg,#1b2943,#101a2e);box-shadow:0 28px 75px rgba(0,0,0,.38)}
+    .profile-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center 18%;border:0;border-radius:0;box-shadow:none}
+    .portrait-frame:after{content:"";position:absolute;inset:55% 0 0;background:linear-gradient(transparent,rgba(7,13,27,.28));pointer-events:none}
+    .hero-card{position:relative;width:calc(100% - 34px);margin:-42px auto 0;border:1px solid rgba(144,164,196,.22);border-radius:16px;background:rgba(17,26,46,.96);backdrop-filter:blur(14px);padding:20px 22px;box-shadow:0 20px 55px rgba(0,0,0,.38)}
     .card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
     .card-top span{font:10px var(--mono);color:var(--soft);letter-spacing:.1em}
     .orbit{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(103,232,249,.18),rgba(167,139,250,.2));color:var(--cyan);font-size:20px}
@@ -73,8 +76,8 @@
     .contact-links{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
     footer{padding:25px 0;color:var(--soft);font:10px var(--mono);text-align:center}
     .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}.reveal.show{opacity:1;transform:none}
-    @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:80px}.hero-card{max-width:560px}.about{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:580px){.wrap{width:min(100% - 30px,var(--max))}.nav{height:62px;gap:12px}.navlinks{gap:14px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:5px 2px}.navlinks::-webkit-scrollbar{display:none}.navlinks a{font-size:10px}.nav-cta{padding:7px 9px}.hero{padding-top:65px;padding-bottom:65px}.skill-grid,.projects{grid-template-columns:1fr}.section-head{display:block}.section-note{margin-top:10px}.exp-head,.edu-head{display:block}.date{display:block;margin-top:5px}.contact{padding:25px 17px}}
+    @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:70px;gap:42px}.hero-visual{justify-self:center;max-width:440px}.portrait-frame{height:440px}.hero-card{max-width:none}.about{grid-template-columns:1fr}.skill-grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:580px){.wrap{width:min(100% - 30px,var(--max))}.nav{height:62px;gap:12px}.navlinks{gap:14px;min-width:0;overflow-x:auto;scrollbar-width:none;padding:5px 2px}.navlinks::-webkit-scrollbar{display:none}.navlinks a{font-size:10px}.nav-cta{padding:7px 9px}.hero{padding-top:58px;padding-bottom:60px;gap:34px}.portrait-frame{height:min(112vw,420px);border-radius:20px}.hero-visual{padding:0 3px}.hero-card{width:calc(100% - 22px);margin-top:-28px;padding:18px}.skill-grid,.projects{grid-template-columns:1fr}.section-head{display:block}.section-note{margin-top:10px}.exp-head,.edu-head{display:block}.date{display:block;margin-top:5px}.contact{padding:25px 17px}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.btn,.project{transition:none}}
   </style>
 </head>
@@ -90,7 +93,6 @@
 <main>
   <div class="hero wrap" id="home">
     <div>
-      <img class="profile-photo" src="./abhi1.webp" alt="Abhishek, AI and Data Science professional" width="156" height="156" fetchpriority="high">
       <div class="kicker"><i class="dot"></i> AI / Data Science · Bengaluru, India</div>
       <h1>Hi, I'm <span>Abhishek</span></h1>
       <p class="role">AI/ML Engineer · Data Scientist · Generative AI & RAG</p>
@@ -102,13 +104,16 @@
         <a class="btn" href="https://drive.google.com/file/d/1WkQgBuP0l-8cKgXIWs_Kt5xokB5ZGwyY/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">View resume ↗</a>
       </div>
     </div>
-    <aside class="hero-card" aria-label="Professional focus">
+    <div class="hero-visual">
+      <div class="portrait-frame"><img class="profile-photo" src="./abhi1.webp" alt="Portrait of Abhishek" width="410" height="460" fetchpriority="high"></div>
+      <aside class="hero-card" aria-label="Professional focus">
       <div class="card-top"><span>PROFESSIONAL FOCUS</span><div class="orbit">✳</div></div>
       <div class="focus"><div class="tagline">01 / GENERATIVE AI</div><strong>LLMs & Retrieval-Augmented Generation</strong><small>Retrieval strategies, embeddings, RAG evaluation</small></div>
       <div class="focus"><div class="tagline">02 / APPLIED AI</div><strong>Machine Learning & Computer Vision</strong><small>Deep learning, pose estimation, OCR</small></div>
       <div class="focus"><div class="tagline">03 / ENGINEERING</div><strong>Automation & Deployment</strong><small>Python, APIs, React, Docker</small></div>
       <div class="focus"><div class="tagline">04 / CAREER GOAL</div><strong>Full-time AI/ML or Data Science role</strong><small>Available after a one-month notice period</small></div>
-    </aside>
+      </aside>
+    </div>
   </div>
 
   <section id="about"><div class="wrap">
